@@ -1,0 +1,128 @@
+---
+/**
+ * Sanitized Frontend Component Showcase: Expandable Product Panel
+ *
+ * Source Context: leafygreen.cz (src/components/products/ProductCard.astro)
+ * Demonstrates:
+ * 1. Native <details>/<summary> progressive enhancement (works with JS disabled;
+ *    enhanced externally for smooth CSS transitions and reduced-motion support).
+ * 2. Multi-photo thumbnail switcher (up to 3 images) with explicit intrinsic
+ *    dimensions (width/height) and eager/lazy loading split to avoid CLS.
+ * 3. Strict zero-inline-CSS & zero-inline-JS compliance for strict CSP
+ *    (script-src 'self'; style-src 'self').
+ * 4. Deep-linked inquiry routing (?produkt=&kategorie=) pre-filling the contact form.
+ */
+
+export interface SanitizedProduct {
+  id: string;
+  name: string;
+  slug: string;
+  category: "microgreens" | "microsalads" | "herbs";
+  shortDescription: string;
+  fullDescription: string;
+  flavorProfile: string;
+  culinaryUses: string;
+  images: string[];
+  sortOrder: number;
+}
+
+interface Props {
+  product: SanitizedProduct;
+  categoryLabel: string;
+  brandName?: string;
+  contactPath?: string;
+  inquireLabel?: string;
+}
+
+const {
+  product,
+  categoryLabel,
+  brandName = "Urban Farm",
+  contactPath = "/contact",
+  inquireLabel = "Inquire about this product",
+} = Astro.props;
+
+const inquiryHref = `${contactPath}?produkt=${encodeURIComponent(product.name)}&kategorie=${encodeURIComponent(product.category)}`;
+
+const toSentence = (text: string): string => {
+  const trimmed = text.trim();
+  if (!trimmed) return "";
+  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+};
+
+const culinaryNotes = [toSentence(product.flavorProfile), toSentence(product.culinaryUses)]
+  .filter(Boolean)
+  .join(" ");
+
+const productImages = product.images.length > 0 ? product.images.slice(0, 3) : ["/images/placeholder.webp"];
+const hasMultipleImages = productImages.length > 1;
+---
+
+<article class="product-panel" data-product-card data-category={product.category}>
+  <div class="product-panel__media">
+    <img
+      src={productImages[0]}
+      alt={`${product.name} — ${categoryLabel} ${brandName}`}
+      class="product-panel__img"
+      width="800"
+      height="800"
+      loading={product.sortOrder <= 4 ? "eager" : "lazy"}
+      decoding="async"
+      data-product-main-img
+    />
+
+    {
+      hasMultipleImages && (
+        <div class="product-panel__thumbs" role="group" aria-label={`${product.name} — Photos`}>
+          {productImages.map((src, idx) => (
+            <button
+              type="button"
+              class="product-panel__thumb"
+              data-product-thumb={src}
+              aria-label={`Photo ${idx + 1} / ${productImages.length}`}
+              aria-pressed={idx === 0 ? "true" : "false"}
+            >
+              <img
+                src={src}
+                alt=""
+                class="product-panel__thumb-img"
+                width="96"
+                height="96"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <details class="product-panel__details">
+    <summary class="product-panel__summary">
+      <span class="product-panel__toggle-corner" aria-hidden="true">
+        <span class="product-panel__toggle-icon"></span>
+      </span>
+
+      <span class="product-panel__heading">
+        <span class="product-panel__title">{product.name}</span>
+        <span class="product-panel__summary-text">{product.shortDescription}</span>
+      </span>
+    </summary>
+
+    <div class="product-panel__drawer-clip">
+      <div class="product-panel__drawer-inner">
+        <div class="product-panel__drawer">
+          <p class="product-panel__body-text">{product.fullDescription}</p>
+          {culinaryNotes && <p class="product-panel__body-text">{culinaryNotes}</p>}
+
+          <div class="product-panel__cta">
+            <a href={inquiryHref} class="btn btn--primary btn--pill">
+              {inquireLabel}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+</article>

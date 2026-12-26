@@ -1,0 +1,152 @@
+---
+/**
+ * Sanitized Frontend Component Showcase: Filterable Gallery & Native <dialog> Lightbox
+ *
+ * Source Context: leafygreen.cz (src/components/gallery/PhotoGallery.astro + src/scripts/gallery-lightbox.ts)
+ * Demonstrates:
+ * 1. Server-computed category counts rendered into accessible aria-pressed filter buttons.
+ * 2. Zero-dependency native HTML5 <dialog> modal lightbox with backdrop dismissal,
+ *    Escape handling, and ArrowLeft/ArrowRight keyboard navigation.
+ * 3. Eager loading for the first 3 above-the-fold cards and lazy decoding for the rest,
+ *    with explicit aspect-ratio dimensions (1200x900) to prevent layout shift.
+ */
+
+export type SanitizedGalleryCategory = "farm" | "microgreens" | "microsalads" | "herbs";
+
+export interface SanitizedGalleryPhoto {
+  id: string;
+  src: string;
+  title: string;
+  alt: string;
+  category: SanitizedGalleryCategory;
+  categoryLabel: string;
+  featured?: boolean;
+}
+
+interface Props {
+  photos: SanitizedGalleryPhoto[];
+  labels?: {
+    region?: string;
+    filterGroup?: string;
+    all?: string;
+    close?: string;
+    prev?: string;
+    next?: string;
+    openPrefix?: string;
+  };
+}
+
+const { photos = [], labels = {} } = Astro.props;
+
+const copy = {
+  region: labels.region ?? "Photo gallery",
+  filterGroup: labels.filterGroup ?? "Filter photos by category",
+  all: labels.all ?? "All",
+  close: labels.close ?? "Close",
+  prev: labels.prev ?? "Previous photo",
+  next: labels.next ?? "Next photo",
+  openPrefix: labels.openPrefix ?? "View photo",
+};
+
+const categoryCounts = new Map<SanitizedGalleryCategory, { label: string; count: number }>();
+for (const photo of photos) {
+  const existing = categoryCounts.get(photo.category);
+  if (existing) {
+    existing.count += 1;
+  } else {
+    categoryCounts.set(photo.category, { label: photo.categoryLabel, count: 1 });
+  }
+}
+
+const filterOptions = [
+  { key: "all", label: copy.all, count: photos.length },
+  ...Array.from(categoryCounts.entries()).map(([key, meta]) => ({
+    key,
+    label: meta.label,
+    count: meta.count,
+  })),
+];
+---
+
+<section class="gallery-section" aria-label={copy.region}>
+  <div class="gallery-filters" role="group" aria-label={copy.filterGroup}>
+    {
+      filterOptions.map((opt) => (
+        <button
+          type="button"
+          class="gallery-filter-btn"
+          data-gallery-filter={opt.key}
+          aria-pressed={opt.key === "all" ? "true" : "false"}
+        >
+          <span>{opt.label}</span>
+          <span class="gallery-filter-btn__count">{opt.count}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="gallery-grid" data-gallery-grid>
+    {
+      photos.map((photo, index) => (
+        <figure
+          class:list={["gallery-card", photo.featured && "gallery-card--featured"]}
+          data-gallery-item
+          data-category={photo.category}
+        >
+          <button
+            type="button"
+            class="gallery-card__trigger"
+            data-lightbox-open
+            data-photo-src={photo.src}
+            data-photo-alt={photo.alt}
+            data-photo-title={photo.title}
+            aria-label={`${copy.openPrefix}: ${photo.title}`}
+          >
+            <span class="gallery-card__frame">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                class="gallery-card__img"
+                width="1200"
+                height="900"
+                loading={index < 3 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </span>
+          </button>
+          <figcaption class="gallery-card__caption">
+            <span class="gallery-card__title">{photo.title}</span>
+            <span class="gallery-card__cat">{photo.categoryLabel}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<dialog class="gallery-lightbox" data-gallery-lightbox aria-label={copy.region}>
+  <button type="button" class="gallery-lightbox__close" data-lightbox-close aria-label={copy.close}>
+    <span aria-hidden="true">×</span>
+    <span>{copy.close}</span>
+  </button>
+
+  <button type="button" class="gallery-lightbox__nav" data-lightbox-prev aria-label={copy.prev}>
+    ←
+  </button>
+
+  <figure class="gallery-lightbox__figure">
+    <img src="" alt="" class="gallery-lightbox__img" data-lightbox-img />
+    <figcaption class="gallery-lightbox__caption">
+      <span data-lightbox-title></span>
+    </figcaption>
+  </figure>
+
+  <button type="button" class="gallery-lightbox__nav" data-lightbox-next aria-label={copy.next}>
+    →
+  </button>
+</dialog>
+
+<!--
+  In production, the controller module is imported as an external ES bundle
+  (`import "@/scripts/gallery-lightbox"`) to maintain strict CSP (`script-src 'self'`).
+-->
