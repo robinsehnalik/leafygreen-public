@@ -88,9 +88,9 @@ For a specialized B2B local supplier targeting Prague chefs, hospitality groups,
 
 ---
 
-## 7. Post-Deployment Verification Plan
+## 7. Verified Audit Results & Post-Deployment Checks
 
-Once screenshots and production Lighthouse captures are uploaded:
-- Publish multi-region Lighthouse Desktop & Mobile benchmarks (Performance, Accessibility, Best Practices, SEO, FCP, LCP, TBT, and CLS) in [`README.md`](README.md) and [`architecture.md`](architecture.md).
-- Validate live `@graph` JSON-LD outputs (`LocalBusiness`, `ItemList`/`Product`, `FAQPage`, `ImageGallery`) with Google Rich Results Test and Schema Markup Validator.
-- Submit `https://leafygreen.cz/sitemap.xml` to Google Search Console and Seznam Webmaster and verify `/llms.txt` + `/llms-full.txt` indexing.
+- **Lighthouse Audit Verified:** **99** Performance, **100** Accessibility, **92** Best Practices, **100** SEO, and **3/3** Agentic Browsing (AI agent readiness), captured in [`images/lighthouse.webp`](images/lighthouse.webp).
+- **Ongoing Search Console Verification:**
+  - Validate live `@graph` JSON-LD outputs (`LocalBusiness`, `ItemList`/`Product`, `FAQPage`, `ImageGallery`) with Google Rich Results Test and Schema Markup Validator.
+  - Submit `https://leafygreen.cz/sitemap.xml` to Google Search Console and Seznam Webmaster and monitor `/llms.txt` + `/llms-full.txt` indexing.

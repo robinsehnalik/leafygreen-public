@@ -22,7 +22,7 @@
 7. [Automated Backup, Export & Selective Restore Engine](#7-automated-backup-export--selective-restore-engine)
 8. [Design System, Typography & Zero-Inline CSS Architecture](#8-design-system-typography--zero-inline-css-architecture)
 9. [Security, Rate Limiting & Access Control](#9-security-rate-limiting--access-control)
-10. [Technical SEO, GEO (`llms.txt`) & Performance Readiness](#10-technical-seo-geo-llmstxt--performance-readiness)
+10. [Technical SEO, GEO (`llms.txt`) & Performance Audits](#10-technical-seo-geo-llmstxt--performance-audits)
 11. [Automated Verification Suite & CLI Workflows](#11-automated-verification-suite--cli-workflows)
 12. [Showcase Components & Sanitized Patterns](#12-showcase-components--sanitized-patterns)
 
@@ -504,7 +504,7 @@ Leafy Green implements an **Organic Olive Moss × Minimalist Agritech Editorial*
 
 ---
 
-## 10. Technical SEO, GEO (`llms.txt`) & Performance Readiness
+## 10. Technical SEO, GEO (`llms.txt`) & Performance Audits
 
 ### 10.1 Technical SEO & Generative Engine Optimization
 
@@ -515,9 +515,19 @@ Search engine and AI answer-engine discoverability are built directly into the r
 
 For the full SEO & GEO strategy, see **[`seo.md`](seo.md)**.
 
-### 10.2 Core Web Vitals Benchmarks (Pending Upload)
+### 10.2 Lighthouse & Agentic Browsing Audit Results
 
-Real multi-region Lighthouse audits (Desktop & Mobile — Performance, Accessibility, Best Practices, SEO, FCP, LCP, TBT, and CLS) will be published here once screenshots and production audit captures are uploaded.
+<p align="center">
+  <img src="images/lighthouse.webp" alt="Leafy Green — Lighthouse Audit Results" width="100%">
+</p>
+
+| Audit Category | Score | Key Architectural Drivers |
+| :--- | :---: | :--- |
+| **Performance** | **99** | Astro 7 SSR on Cloudflare Workers (`s-maxage=60, stale-while-revalidate=300`), zero public React runtime, self-hosted `@fontsource/inter`, art-directed WebP hero with `fetchpriority="high"` |
+| **Accessibility** | **100** | Single `<main>` landmark + skip link, semantic `<details>`/`<dialog>` controls, high-contrast Organic Olive Moss palette, descriptive localized `alt` text, `:user-invalid` + ARIA live region validation |
+| **Best Practices** | **92** | Strict production CSP (`script-src 'self'; style-src 'self'`), HSTS preload, `nosniff`, `X-Frame-Options: DENY`, external `/_astro/*` asset bundles |
+| **SEO** | **100** | Linked `Schema.org` `@graph`, reciprocal CS/EN `hreflang` + `x-default`, `/admin/seo` overrides, clean `/robots.txt` and `/sitemap.xml`, `noindex` on previews and error routes |
+| **Agentic Browsing** | **3 / 3** | Live CMS-backed `/llms.txt` & `/llms-full.txt` linked via `<link rel="alternate" type="text/plain">` and `/robots.txt`, machine-readable structured entities |
 
 ---
 

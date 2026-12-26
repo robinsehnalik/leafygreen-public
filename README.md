@@ -15,7 +15,7 @@
 | Attribute | Specification |
 | :--- | :--- |
 | **Site Type** | Bilingual B2B Urban Farm Platform, Product Catalog & Embedded CMS for Restaurants, Hotels & Catering |
-| **Status** | Completed — Pending Screenshots & Production Lighthouse Captures (target domain: `leafygreen.cz`) |
+| **Status** | Completed — Live Audit Published (website screenshots pending upload; target domain: `leafygreen.cz`) |
 | **Runtime Topology** | Edge-First SSR + Embedded CMS Monolith (Cloudflare Workers, `nodejs_compat`) |
 | **Frontend Stack** | Astro 7 (`^7.5.3`, `output: "server"`) / Modular Native CSS + Tailwind CSS v4 (Admin) / Strict External Vanilla TypeScript |
 | **Admin Islands** | React 19 (`^19.3.1`) — strictly scoped to `/admin/*` (zero framework hydration on public routes) |
@@ -36,10 +36,19 @@
 
 ---
 
-## Core Web Vitals & Performance Audits
+## Core Web Vitals & Real Performance Audits
 
-> **Pending Upload:**  
-> Real multi-region Lighthouse audits (Desktop & Mobile — FCP, LCP, TBT, CLS, and category scores) will be measured and published here once uploaded. No synthetic or pre-launch estimates are reported.
+<p align="center">
+  <img src="images/lighthouse.webp" alt="Leafy Green — Lighthouse Audit (99 Performance, 100 Accessibility, 92 Best Practices, 100 SEO, 3/3 Agentic Browsing)" width="100%">
+</p>
+
+### Performance & Audit Takeaways
+- **Lighthouse Category Scores:** **99** Performance, **100** Accessibility, **92** Best Practices, and **100** SEO.
+- **Agentic Browsing (`3/3`):** Passed all 3 AI agent readiness checks, powered by live CMS-driven [`/llms.txt`](seo.md#3-generative-engine-optimization-geo-llmstxt--llms-fulltxt) & `/llms-full.txt` endpoints, clean crawler rules in `/robots.txt`, and structured `Schema.org` `@graph` JSON-LD.
+- **Zero Public Framework Runtime:** Public pages compile to server-rendered HTML with zero React hydration overhead, modular external CSS, self-hosted `@fontsource/inter`, and native `<details>`/`<dialog>` progressive enhancement.
+- **Edge Delivery & Art Direction:** Cloudflare Workers edge caching (`s-maxage=60, stale-while-revalidate=300`), explicit image dimensions, and responsive `<picture>` hero art direction (`fetchpriority="high"`) keep rendering fast and visually stable.
+
+For full architectural drivers, see [`architecture.md § 10`](architecture.md#10-technical-seo-geo-llmstxt--performance-audits).
 
 ---
 
